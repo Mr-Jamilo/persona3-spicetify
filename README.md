@@ -1,4 +1,4 @@
-# Dark Hour
+# Persona3-spicetify
 
 An unofficial Spicetify theme inspired by Persona 3. No game assets are used; this project is not affiliated with Atlus, Sega, or Spotify.
 
