@@ -1,0 +1,287 @@
+/* Dark Hour: an unofficial Persona 3-inspired theme. All artwork is CSS. */
+@import url("https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@1,600;1,800&display=swap");
+
+:root {
+  --dh-font: "Barlow Condensed", "Arial Narrow", sans-serif;
+  --dh-accent: var(--spice-button);
+  --dh-ink: #030824;
+  --dh-white: #f4fbff;
+  --dh-red: #e5294a;
+  --dh-slant: polygon(14px 0, 100% 0, calc(100% - 14px) 100%, 0 100%);
+}
+
+/* Sharp, square UI: no rounded corners anywhere */
+*, *::before, *::after { border-radius: 0 !important; }
+
+/* Underwater backdrop: hard-edged light shafts over a deep blue drop */
+.Root__top-container {
+  background:
+    linear-gradient(112deg, transparent 0 46%, rgba(51,214,255,.10) calc(46% + 1.5px) 55%, transparent calc(55% + 1.5px) 61%, rgba(51,214,255,.07) calc(61% + 1.5px) 64%, transparent calc(64% + 1.5px)),
+    radial-gradient(120% 90% at 75% -10%, #1b46e0 0%, #0a1a6b 40%, #040b2e 75%) !important;
+}
+body.dh-hour .Root__top-container {
+  background:
+    radial-gradient(circle at 78% 16%, #f3f7a8 0 70px, rgba(214,232,90,.35) 71px 90px, transparent 220px),
+    linear-gradient(180deg, #0d3b2c, #04170f 70%) !important;
+}
+
+.Root__nav-bar, .Root__main-view, .Root__right-sidebar { background: rgba(3,8,36,.72) !important; border-radius: 0 !important; }
+.Root__main-view { border-top: 3px solid var(--dh-accent); }
+.Root__nav-bar > *, .Root__right-sidebar > *, .main-yourLibraryX-libraryContainer,
+.main-yourLibraryX-header, .main-view-container, .main-home-homeHeader { background-color: transparent !important; }
+
+/* Headings */
+.main-entityHeader-title h1, .main-shelf-title, .main-shelf-header h2, .Root__main-view section h2 {
+  font-family: var(--dh-font) !important;
+  font-style: italic;
+  font-weight: 800 !important;
+  text-transform: uppercase;
+}
+
+/* Signature: the slanted white command slab on whatever you point at */
+.main-trackList-trackListRow { border-radius: 0 !important; transition: transform .12s; }
+.main-trackList-trackListRow:hover,
+.main-trackList-trackListRow:focus-within {
+  background: var(--dh-white) !important;
+  color: var(--dh-ink) !important;
+  clip-path: var(--dh-slant);
+}
+.main-trackList-trackListRow:hover { transform: translateX(6px); box-shadow: inset 22px 0 0 var(--dh-red); }
+.main-trackList-trackListRow:hover *, .main-trackList-trackListRow:focus-within * { color: var(--dh-ink) !important; fill: var(--dh-ink) !important; }
+.main-trackList-trackListRow[aria-selected="true"] { background: #1233c8 !important; clip-path: var(--dh-slant); }
+
+/* Cards */
+.main-card-card { background: rgba(10,22,80,.8) !important; border-radius: 0 !important; border-bottom: 3px solid transparent; }
+.main-card-card:hover { border-bottom-color: var(--dh-accent); background: #1233c8 !important; }
+
+/* Player bar */
+.Root__now-playing-bar {
+  background: linear-gradient(100deg, #1233c8 0 24%, var(--dh-accent) calc(24% + 1.5px) 24.8%, var(--dh-ink) calc(24.8% + 1.5px)) !important;
+  border-top: 3px solid var(--dh-white);
+}
+body.dh-hour .Root__now-playing-bar { background: linear-gradient(100deg, #1d5a35 0 24%, var(--dh-accent) calc(24% + 1.5px) 24.8%, #04170f calc(24.8% + 1.5px)) !important; }
+[data-testid="control-button-playpause"] > span {
+  background: var(--dh-white) !important;
+  border-radius: 0 !important;
+  transform: rotate(45deg) scale(.88);
+}
+[data-testid="control-button-playpause"] svg { transform: rotate(-45deg); fill: var(--dh-ink) !important; }
+[data-testid="control-button-playpause"]:hover > span { background: var(--dh-accent) !important; }
+[data-testid="progress-bar"] { --progress-bar-height: 7px; --progress-bar-radius: 0px; --fg-color: var(--dh-accent); }
+
+/* Clock and moon badge in the top bar */
+#dh-clock {
+  display: flex; align-items: center; gap: 10px; flex: none;
+  margin-right: 10px; padding: 3px 22px 3px 26px; border: 0; cursor: pointer;
+  background: var(--dh-white); color: var(--dh-ink); clip-path: var(--dh-slant);
+  font: italic 600 15px/1.05 var(--dh-font); text-align: left; -webkit-app-region: no-drag;
+}
+#dh-clock b { font-size: 24px; font-weight: 800; }
+#dh-clock svg { width: 30px; height: 30px; }
+#dh-clock:focus-visible { outline: 2px solid var(--dh-accent); outline-offset: -5px; }
+
+/* Song change sweep */
+#dh-sweep {
+  position: fixed; z-index: 9999; left: -5%; bottom: 120px; width: 46%; min-width: 320px;
+  padding: 12px 40px 14px 8%; pointer-events: none; visibility: hidden;
+  background: var(--dh-white); color: var(--dh-ink);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 36px) 100%, 0 100%);
+  box-shadow: inset 0 -8px 0 #1233c8;
+  font: italic 800 30px/1 var(--dh-font); text-transform: uppercase;
+  white-space: nowrap; overflow: hidden;
+}
+#dh-sweep small { display: block; font-size: 17px; font-weight: 600; color: #1233c8; }
+#dh-sweep.dh-run { animation: dh-sweep 2.6s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes dh-sweep {
+  0% { visibility: visible; transform: translateX(-100%); }
+  14%, 85% { visibility: visible; transform: none; }
+  100% { visibility: hidden; transform: translateX(-100%); }
+}
+@media (prefers-reduced-motion: reduce) {
+  #dh-sweep.dh-run { display: none; }
+  .main-trackList-trackListRow { transition: none; }
+}
+
+body.dh-hour .Root__nav-bar, body.dh-hour .Root__main-view, body.dh-hour .Root__right-sidebar { background: rgba(3,20,13,.7) !important; }
+
+/* ===== Stylised layer ===== */
+:root { --dh-blue: #1233c8; }
+
+/* Drifting water rings behind everything, plus a huge outlined crescent */
+.Root__top-container { position: relative; isolation: isolate; }
+.Root__top-container::before {
+  content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none;
+  background: repeating-radial-gradient(ellipse 140% 90% at 12% 108%, transparent 0 46px, rgba(139,232,255,.13) 48px 50px, transparent 52px 90px);
+  animation: dh-ripple 14s linear infinite alternate;
+}
+.Root__top-container::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  width: 70vh; height: 70vh; right: -18vh; top: -16vh; border-radius: 50%;
+  box-shadow: inset 90px -40px 0 -20px rgba(139,232,255,.22);
+}
+@keyframes dh-ripple { to { transform: scale(1.12) translate(3%, -2%); } }
+
+/* Panels let the water through and get a cut corner */
+.Root__nav-bar, .Root__main-view, .Root__right-sidebar {
+  background: rgba(3,8,36,.6) !important;
+  clip-path: polygon(0 0, calc(100% - 34px) 0, 100% 34px, 100% 100%, 22px 100%, 0 calc(100% - 22px));
+}
+
+/* Page and shelf titles: stacked paper cut-outs */
+.main-entityHeader-title h1 {
+  color: var(--dh-white) !important;
+  text-shadow: 3px 3px 0 var(--dh-blue), 6px 6px 0 var(--dh-blue), 10px 10px 0 var(--dh-ink);
+  transform: skewY(-3deg);
+}
+.main-shelf-title, .main-shelf-header h2, .Root__main-view section h2 {
+  display: inline-block; width: fit-content;
+  padding: 2px 34px 4px 22px; font-size: 30px !important;
+  background: var(--dh-white); color: var(--dh-ink) !important;
+  clip-path: polygon(0 12%, 100% 0, calc(100% - 22px) 100%, 8px 88%);
+  box-shadow: inset 10px 0 0 var(--dh-red);
+}
+.main-shelf-title *, .Root__main-view section h2 * { color: inherit !important; }
+
+/* Filter chips become blades */
+[data-encore-id="chip"] > * { border-radius: 0 !important; clip-path: var(--dh-slant); padding-inline: 22px !important; font: italic 800 15px var(--dh-font) !important; text-transform: uppercase; }
+
+/* Library rows step out like menu commands */
+.main-yourLibraryX-listItem { transition: transform .14s; }
+.main-yourLibraryX-listItem:hover { transform: translateX(10px) skewY(-1.5deg); }
+
+/* Cards: slanted covers that snap forward */
+.main-card-card { clip-path: polygon(0 3%, 100% 0, 100% 97%, 0 100%); transition: transform .14s; }
+.main-card-card:hover { transform: rotate(-2deg) scale(1.04); box-shadow: inset 0 -6px 0 var(--dh-white); }
+.main-cardImage-imageWrapper, .main-card-card img { border-radius: 0 !important; }
+
+/* Track list numbers in the display face */
+.main-trackList-rowSectionIndex { font: italic 800 20px var(--dh-font); }
+
+/* Player: tilted cover, big title, slanted progress */
+.main-nowPlayingWidget-coverArtContainer {
+  transform: rotate(-7deg) scale(1.12);
+  border: 0; background: transparent; box-shadow: 6px 6px 0 var(--dh-red);
+}
+.main-nowPlayingWidget-nowPlaying [data-testid="context-item-info-title"] {
+  font: italic 800 21px var(--dh-font) !important; text-transform: uppercase;
+}
+.main-nowPlayingWidget-nowPlaying { padding-left: 6px; gap: 6px; }
+[data-testid="progress-bar"] { transform: skewX(-28deg); }
+[data-testid="control-button-skip-back"]:hover,
+[data-testid="control-button-skip-forward"]:hover { background: var(--dh-white); clip-path: var(--dh-slant); }
+[data-testid="control-button-skip-back"]:hover svg,
+[data-testid="control-button-skip-forward"]:hover svg { fill: var(--dh-ink) !important; }
+
+/* Bigger song-change title card */
+#dh-sweep { width: 62%; bottom: 140px; font-size: 54px; transform-origin: left; }
+#dh-sweep small { font-size: 24px; }
+#dh-sweep::after { content: ""; position: absolute; top: 0; bottom: 0; right: 70px; width: 26px; background: var(--dh-red); transform: skewX(-20deg); }
+
+::-webkit-scrollbar-thumb, .os-scrollbar-handle { background: var(--dh-accent) !important; border-radius: 0 !important; }
+
+body.dh-hour .Root__nav-bar, body.dh-hour .Root__main-view, body.dh-hour .Root__right-sidebar { background: rgba(3,20,13,.6) !important; }
+
+@media (prefers-reduced-motion: reduce) {
+  .Root__top-container::before { animation: none; }
+  .main-card-card, .main-yourLibraryX-listItem { transition: none; }
+}
+
+/* Anti-aliasing for tilted and skewed elements */
+.main-nowPlayingWidget-coverArtContainer, .main-card-card:hover,
+.main-yourLibraryX-listItem:hover, .main-entityHeader-title h1,
+[data-testid="progress-bar"], #dh-sweep::after {
+  outline: 1px solid transparent;
+  backface-visibility: hidden;
+}
+.main-card-card:hover { border-bottom-color: var(--dh-white); }
+
+/* Library hover: blue slab, text stays white */
+.main-yourLibraryX-listItem:hover [role="group"] { background: var(--dh-blue) !important; clip-path: var(--dh-slant); }
+.main-yourLibraryX-listItem:hover [role="group"] *,
+.main-yourLibraryX-listItem:focus-within [role="group"] * { color: var(--dh-white) !important; }
+
+/* Circle reveal rim */
+#dh-reveal { position: fixed; z-index: 9998; overflow: hidden; pointer-events: none; }
+#dh-reveal i {
+  position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%);
+  box-sizing: border-box; border-radius: 50% !important;
+  border: 6px solid var(--dh-accent); box-shadow: 0 0 0 10px var(--dh-blue);
+}
+
+/* Snapshot of the page being left when going back */
+#dh-ghost { position: fixed; z-index: 9997; margin: 0; padding: 0; overflow: hidden; pointer-events: none; border: 0; background: var(--spice-main, #040b2e) !important; }
+#dh-ghost > * { height: 100%; }
+
+/* ===== Underwater backdrop ===== */
+.Root__top-container {
+  overflow: hidden;
+  background: linear-gradient(180deg, #2fa8e0 0%, #1561b8 22%, #0a2f7a 52%, #051445 76%, #020824 100%) !important;
+}
+/* rippling caustic light */
+.Root__top-container::before {
+  content: ""; position: absolute; inset: -512px 0 0 -512px; z-index: -1; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='512' height='512'%3E%3Cfilter id='c' x='0' y='0' width='100%25' height='100%25' color-interpolation-filters='sRGB'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.0098' numOctaves='1' seed='7' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.75 0 0 0 0 0.96 0 0 0 0 1 1 0 0 0 0'/%3E%3CfeComponentTransfer%3E%3CfeFuncA type='table' tableValues='0 0 0 0 .1 .8 .1 0 0 0 0'/%3E%3C/feComponentTransfer%3E%3C/filter%3E%3Crect width='512' height='512' filter='url(%23c)'/%3E%3C/svg%3E") repeat;
+  opacity: .22;
+  animation: dh-caustics 24s linear infinite;
+}
+/* swaying shafts of light from the surface */
+.Root__top-container::after {
+  content: ""; position: absolute; z-index: -1; pointer-events: none;
+  inset: -10% -20% 15% -20%; width: auto; height: auto; border-radius: 0; box-shadow: none;
+  background: repeating-linear-gradient(100deg, transparent 0 90px, rgba(190,240,255,.16) 150px, transparent 210px, transparent 260px, rgba(190,240,255,.08) 290px, transparent 330px);
+  -webkit-mask-image: linear-gradient(#000, transparent); mask-image: linear-gradient(#000, transparent);
+  transform-origin: 50% 0;
+  animation: dh-rays 9s ease-in-out infinite alternate;
+}
+@keyframes dh-rays { from { transform: rotate(-4deg); opacity: .65; } to { transform: rotate(4deg); opacity: 1; } }
+.Root__nav-bar, .Root__main-view, .Root__right-sidebar { background: rgba(3,12,48,.48) !important; }
+body.dh-hour .Root__nav-bar, body.dh-hour .Root__main-view, body.dh-hour .Root__right-sidebar { background: rgba(3,20,13,.55) !important; }
+@media (prefers-reduced-motion: reduce) { .Root__top-container::after { animation: none; } }
+
+/* Keep the light near the surface; slide a tile-sized oversized layer on the compositor */
+.Root__top-container::before {
+  inset: 0 0 auto -512px; height: 36%;
+  -webkit-mask-image: linear-gradient(#000 20%, transparent); mask-image: linear-gradient(#000 20%, transparent);
+  animation-name: dh-caustics-top;
+  will-change: transform;
+}
+.Root__top-container::after { inset: -5% -20% auto -20%; height: 42%; }
+@keyframes dh-caustics-top { to { transform: translate3d(512px, 0, 0); } }
+@media (prefers-reduced-motion: reduce) {
+  .Root__top-container::before, .Root__top-container::after { animation: none; will-change: auto; }
+}
+
+/* Arcana card, bottom left */
+.Root__now-playing-bar .dh-old-cover { width: 0 !important; min-width: 0 !important; margin: 0 !important; overflow: hidden; opacity: 0; }
+.Root__now-playing-bar { padding-left: 118px !important; }
+.Root__nav-bar { box-sizing: border-box; padding-bottom: 72px !important; }
+#dh-sweep { bottom: 180px; }
+#dh-arcana {
+  position: fixed; left: 16px; bottom: 8px; z-index: 9000; box-sizing: border-box;
+  width: 98px; height: 152px; padding: 8px; cursor: pointer;
+  border: 2px solid #e4f1fc; border-radius: 4px !important;
+  background:
+    repeating-linear-gradient(45deg, transparent 0 3px, rgba(255,255,255,.55) 3px 4px, transparent 4px 7px),
+    repeating-linear-gradient(-45deg, transparent 0 3px, rgba(36,76,140,.45) 3px 4px, transparent 4px 7px),
+    linear-gradient(150deg, #cfe2f4, #7fa6d4 45%, #b9d3ee 70%, #5b82b8);
+  box-shadow: 0 0 0 1px #3c5f94, 0 0 16px 2px rgba(139,200,255,.45);
+  transition: transform .2s, box-shadow .2s; -webkit-app-region: no-drag;
+}
+#dh-arcana[hidden] { display: none; }
+#dh-arcana span { display: none; }
+#dh-arcana i {
+  display: block; width: 100%; height: 100%; box-sizing: border-box;
+  border: 2px solid #eef7ff; outline: 1px solid #2d4f86;
+  background: #06104a center / cover no-repeat;
+}
+#dh-arcana b {
+  position: absolute; left: 50%; bottom: 8px; transform: translateX(-50%);
+  width: 62px; height: 30px; box-sizing: border-box; border-radius: 31px 31px 0 0 !important;
+  border: 2px solid #eef7ff; border-bottom: 0;
+  background: linear-gradient(#4a72b0, #1b376f); box-shadow: 0 0 0 1px #2d4f86;
+  color: #fff; font: italic 800 19px/30px var(--dh-font); text-align: center;
+}
+#dh-arcana:hover, #dh-arcana:focus-visible { transform: translateY(-20px) scale(1.12); box-shadow: 0 0 0 1px #3c5f94, 0 0 30px 8px rgba(139,210,255,.75); }
+#dh-arcana.dh-flip { animation: dh-flip .6s ease; }
+@keyframes dh-flip { 50% { transform: rotateY(90deg); } }
+@media (prefers-reduced-motion: reduce) { #dh-arcana { transition: none; } #dh-arcana.dh-flip { animation: none; } }

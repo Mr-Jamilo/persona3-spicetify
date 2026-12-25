@@ -1,0 +1,26 @@
+{
+  "name": "Dark Hour",
+  "description": "An unofficial Persona 3-inspired theme: deep-water blue, slanted white slabs, an underwater caustic backdrop, a moon-phase clock, a green midnight Dark Hour palette and a hi-res Arcana album-art card.",
+  "preview": "preview.png",
+  "readme": "README.md",
+  "usercss": "DarkHour/user.css",
+  "schemes": "DarkHour/color.ini",
+  "include": [
+    "https://raw.githubusercontent.com/Mr-Jamilo/persona3-spicetify/main/DarkHour/theme.js"
+  ],
+  "authors": [
+    {
+      "name": "Jamie Lo",
+      "url": "https://github.com/Mr-Jamilo"
+    }
+  ],
+  "tags": [
+    "dark",
+    "blue",
+    "persona",
+    "persona 3",
+    "anime",
+    "game",
+    "green"
+  ]
+}
